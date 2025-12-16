@@ -1,73 +1,75 @@
-# General
-*.log
+# OSX
+#
 .DS_Store
-.history
-.vscode/
-.idea/
 
-# Node
+# Xcode
+#
+build/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+xcuserdata
+*.xccheckout
+*.moved-aside
+DerivedData
+*.hmap
+*.ipa
+*.xcuserstate
+**/.xcode.env.local
+
+# Android/IntelliJ
+#
+build/
+.idea
+.gradle
+local.properties
+*.iml
+*.hprof
+.cxx/
+*.keystore
+!debug.keystore
+.kotlin/
+
+# node.js
+#
 node_modules/
 npm-debug.log
 yarn-error.log
-yarn-debug.log
-package-lock.json # Keep this commented out unless you rely solely on Yarn
-# yarn.lock       # NEVER ignore yarn.lock if you use Yarn
 
-# React Native
-.expo/
-web-build/
-.jso/
+# fastlane
+#
+# It is recommended to not store the screenshots in the git repo. Instead, use fastlane to re-generate the
+# screenshots whenever they are needed.
+# For more information about the recommended setup visit:
+# https://docs.fastlane.tools/best-practices/source-control/
 
-# Metro
-.metro-health-check
+**/fastlane/report.xml
+**/fastlane/Preview.html
+**/fastlane/screenshots
+**/fastlane/test_output
 
-# Testing
-coverage/
+# Bundle artifact
+*.jsbundle
 
-# --- Android ---
-# Gradle and build
-android/.gradle
-android/local.properties
-android/*/build/
-android/build/
-android/app/build/
+# Ruby / CocoaPods
+**/Pods/
+/vendor/bundle/
 
-# Android Studio and IntelliJ
-android/.idea
-android/.settings
-android/*.iml
-android/app/*.iml
+# Temporary files created by Metro to check the health of the file watcher
+.metro-health-check*
 
-# Keystores (SECURITY RISK: Never commit these!)
-*.keystore
-*.jks
+# testing
+/coverage
 
-# Fastlane (optional, if you use it)
-android/fastlane/report.xml
-android/fastlane/README.md
-
-# --- iOS ---
-# CocoaPods
-ios/Pods/
-ios/Podfile.lock # DEBATE: Most teams commit this. Only ignore if you have specific versioning conflicts.
-
-# Xcode Build and User Data
-ios/*.xcworkspace
-!ios/*.xcworkspace/contents.xcworkspacedata # Do NOT ignore this specific file
-ios/*.xcodeproj/xcuserdata/
-ios/*.xcworkspace/xcuserdata/
-ios/build/
-ios/DerivedData/
-
-# Fastlane (optional, if you use it)
-ios/fastlane/report.xml
-ios/fastlane/screenshots
-ios/fastlane/README.md
-
-# Ruby deps
-vendor/
-vendor/bundle/
-
-# Crashlytics / Firebase config (Optional: Some teams ignore these for security, others commit them)
-# android/app/google-services.json
-# ios/GoogleService-Info.plist
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

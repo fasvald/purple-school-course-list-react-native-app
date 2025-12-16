@@ -1,16 +1,10 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import { Image, StatusBar, StyleSheet, useColorScheme } from 'react-native';
 import {
   SafeAreaProvider,
-  useSafeAreaInsets,
+  SafeAreaView,
 } from 'react-native-safe-area-context';
+import { Colors } from './shared/constants/colors';
+import { Button, Input, Link } from './shared';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -24,22 +18,51 @@ function App() {
 }
 
 function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container}>
+        <Image
+          source={require('./assets/logo.png')}
+          style={styles.logo}
+          resizeMode="contain"
+        />
+        <Input
+          containerStyle={styles.input}
+          placeholder="Email"
+        />
+        <Input
+          containerStyle={styles.input}
+          placeholder="Password"
+          isPassword
+        />
+        <Button
+          style={styles.button}
+          title='Sign In'
+        />
+        <Link title='Recover password' />
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: Colors.black,
   },
+  logo: {
+    width: 220,
+    height: 40,
+    marginBottom: 60,
+  },
+  input: {
+    marginBottom: 16,
+  },
+  button: {
+    marginBottom: 50,
+  }
 });
 
 export default App;
